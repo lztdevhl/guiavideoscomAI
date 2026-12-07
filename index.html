@@ -92,21 +92,16 @@ h2{font-size:clamp(32px,5vw,48px);margin-bottom:18px}
 .reel figure{flex:0 0 clamp(200px,24%,260px);scroll-snap-align:start;margin:0}
 .reel img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border:4px solid var(--line);border-radius:20px;box-shadow:5px 6px 0 var(--line)}
 .reel figcaption{font:800 17px/1.2 "Baloo 2";margin-top:12px}
-.watch{display:none;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:8px 16px;background:var(--red);color:#fff;font:800 16px/1 "Baloo 2";border:3px solid var(--line);border-radius:999px;box-shadow:3px 4px 0 var(--line);text-decoration:none;white-space:nowrap}
-.watch.on{display:inline-flex}
-.watch:hover{transform:translate(1px,1px);box-shadow:2px 3px 0 var(--line)}
-.watch:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.watch svg{width:16px;height:16px;flex:none}
 </style>
 <section class="band ex">
   <div class="wrap">
     <h2>É este tipo de vídeo que você vai aprender a fazer</h2>
     <p class="sub">Quadros de vídeos reais do canal, feitos com exatamente o processo do guia: roteiro e animação com IA, narração com voz de IA, legendas palavra por palavra.</p>
     <div class="reel" id="reel">
-      <figure><img src="assets/v1.jpg" alt="Quadro de vídeo animado: sala de aula congelada com uma menina colorida"><figcaption>E se você pudesse pausar o tempo</figcaption><a class="watch" data-video="0" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Assistir no TikTok</a></figure>
-      <figure><img src="assets/v2.jpg" alt="Quadro de vídeo animado: espelho com um coração sobre a cabeça da personagem"><figcaption>E se você visse quem tem um crush em você</figcaption><a class="watch" data-video="1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Assistir no TikTok</a></figure>
-      <figure><img src="assets/v3.jpg" alt="Quadro de vídeo animado: personagem erguendo um sofá com uma mão"><figcaption>E se você ficasse mais forte a cada dia</figcaption><a class="watch" data-video="2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Assistir no TikTok</a></figure>
-      <figure><img src="assets/v4.jpg" alt="Quadro de vídeo animado: pão com etiqueta de preço de mil reais"><figcaption>E se você tivesse dinheiro infinito</figcaption><a class="watch" data-video="3" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Assistir no TikTok</a></figure>
+      <figure><img src="assets/v1.jpg" alt="Quadro de vídeo animado: sala de aula congelada com uma menina colorida"><figcaption>E se você pudesse pausar o tempo</figcaption></figure>
+      <figure><img src="assets/v2.jpg" alt="Quadro de vídeo animado: espelho com um coração sobre a cabeça da personagem"><figcaption>E se você visse quem tem um crush em você</figcaption></figure>
+      <figure><img src="assets/v3.jpg" alt="Quadro de vídeo animado: personagem erguendo um sofá com uma mão"><figcaption>E se você ficasse mais forte a cada dia</figcaption></figure>
+      <figure><img src="assets/v4.jpg" alt="Quadro de vídeo animado: pão com etiqueta de preço de mil reais"><figcaption>E se você tivesse dinheiro infinito</figcaption></figure>
     </div>
   </div>
 </section>
@@ -278,11 +273,6 @@ footer{padding:28px 16px 110px;text-align:center;font-size:14px;color:var(--soft
   if (CHECKOUT) {
     document.querySelectorAll('a.buy').forEach(a => { a.href = CHECKOUT; a.target = '_blank'; a.rel = 'noopener'; });
   }
-  const VIDS = Array.isArray(window.VIDEO_LINKS) ? window.VIDEO_LINKS : [];
-  document.querySelectorAll('a.watch').forEach(a => {
-    const url = (VIDS[+a.dataset.video] || '').trim();
-    if (/^https?:\/\//.test(url)) { a.href = url; a.classList.add('on'); }
-  });
   const pages = document.getElementById('pages');
   const step = () => pages.firstElementChild.getBoundingClientRect().width + 16;
   document.getElementById('prev').addEventListener('click', () => pages.scrollBy({left: -step(), behavior: 'smooth'}));
